@@ -665,6 +665,10 @@ redirect_from:
       <div class="sub-title">Hujingyue Wang</div>
       <div class="sub-desc">Research assistant · MSc student, Telecommunications, HKUST</div>
     </div>
+    <div>
+      <div class="sub-title">Deyun Zhang</div>
+      <div class="sub-desc">Research assistant · Master's graduate, Mathematics, SUSTech</div>
+    </div>
   </div>
 
   <h2 class="heading" style="margin-top:1.6rem !important;">Affiliated members</h2>
@@ -689,15 +693,6 @@ redirect_from:
     <div>
       <div class="sub-title">Yingxian Hui</div>
       <div class="sub-desc">Undergraduate, Mathematics, CUHK (Shenzhen)</div>
-    </div>
-  </div>
-
-  <h2 class="heading" style="margin-top:1.6rem !important;">Past members</h2>
-  <p class="subtext">Research assistants, 2026.</p>
-  <div class="sub-grid">
-    <div>
-      <div class="sub-title">Deyun Zhang</div>
-      <div class="sub-desc">Master's graduate, Mathematics, SUSTech</div>
     </div>
   </div>
 </div>

@@ -146,12 +146,12 @@ redirect_from:
 <li><strong>Incoming PhD</strong> · Mr. Siyang Wu — MSc in Physics, Institute of Frontier and Interdisciplinary Science, Shandong University; BSc in Physics, Taishan College, Shandong University (also Research Assistant, 2026–present)</li>
 <li><strong>Incoming PhD</strong> · Ms. Zhaojia Wang — MSc in Mathematics, University of Münster; BSc in Information and Computing Science, Jilin University</li>
 <li><strong>2026–present</strong> · Mr. Hujingyue Wang — Research Assistant; MSc student in Telecommunications, HKUST</li>
+<li><strong>2026–present</strong> · Mr. Deyun Zhang — Research Assistant; Master's graduate, Dept. of Mathematics, SUSTech</li>
 <li><strong>2026–present</strong> · <a href="https://liumaoli.me/">Ms. Maoli Liu</a> — Affiliated member; PhD graduate, Dept. of Computer Science and Engineering, CUHK</li>
 <li><strong>2026–present</strong> · <a href="https://sites.google.com/view/michael-shiu">Mr. Chun Hei Shiu</a> — Affiliated member; PhD student (Year 2), Dept. of Electrical and Computer Engineering, UBC</li>
 <li><strong>2026–present</strong> · <a href="https://zeyuzhangzyz.github.io/">Mr. Zeyu Zhang</a> — Affiliated member; PhD student (Year 2), Dept. of Computer Science and Engineering, CUHK</li>
 <li><strong>2026–present</strong> · Ms. Yu Jiang — Affiliated member; PhD student (Year 1), Dept. of Computer Science and Engineering, CUHK</li>
 <li><strong>2026–present</strong> · Mr. Yingxian Hui — Affiliated member; Undergraduate student, Dept. of Mathematics, CUHK (Shenzhen)</li>
-<li><strong>2026</strong> · Mr. Deyun Zhang — Past Research Assistant; Master's graduate, Dept. of Mathematics, SUSTech</li>
 </ul>
 </div>
 
