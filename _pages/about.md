@@ -313,6 +313,12 @@ redirect_from:
   font-size: .9rem; font-weight: 700;
   color: var(--text-black) !important;
 }
+.sub-title a {
+  color: var(--text-black) !important;
+  text-decoration: none !important;
+  transition: color var(--transition);
+}
+.sub-title a:hover { color: var(--accent) !important; }
 .sub-desc {
   font-size: .78rem; line-height: 1.4;
   color: var(--text-light) !important;
@@ -644,8 +650,25 @@ redirect_from:
 <section class="sec s-white" aria-label="Team">
 <div class="sec-in">
   <div class="label">Team</div>
-  <h2 class="heading">Research assistants</h2>
-  <p class="subtext">Members of the group since 2026.</p>
+  <h2 class="heading">Current members</h2>
+  <p class="subtext">Incoming PhD students and research assistants.</p>
+  <div class="sub-grid">
+    <div>
+      <div class="sub-title">Siyang Wu</div>
+      <div class="sub-desc">Incoming PhD student · MSc in Physics, Shandong University</div>
+    </div>
+    <div>
+      <div class="sub-title">Zhaojia Wang</div>
+      <div class="sub-desc">Incoming PhD student · MSc in Mathematics, University of Münster</div>
+    </div>
+    <div>
+      <div class="sub-title">Hujingyue Wang</div>
+      <div class="sub-desc">Research assistant · MSc student, Telecommunications, HKUST</div>
+    </div>
+  </div>
+
+  <h2 class="heading" style="margin-top:1.6rem !important;">Affiliated members</h2>
+  <p class="subtext">Collaborating researchers and students.</p>
   <div class="sub-grid">
     <div>
       <div class="sub-title"><a href="https://liumaoli.me/">Maoli Liu</a></div>
@@ -664,12 +687,17 @@ redirect_from:
       <div class="sub-desc">PhD student (Year 1), CSE, CUHK</div>
     </div>
     <div>
-      <div class="sub-title">Deyun Zhang</div>
-      <div class="sub-desc">Master's graduate, Mathematics, SUSTech</div>
-    </div>
-    <div>
       <div class="sub-title">Yingxian Hui</div>
       <div class="sub-desc">Undergraduate, Mathematics, CUHK (Shenzhen)</div>
+    </div>
+  </div>
+
+  <h2 class="heading" style="margin-top:1.6rem !important;">Past members</h2>
+  <p class="subtext">Research assistants, 2026.</p>
+  <div class="sub-grid">
+    <div>
+      <div class="sub-title">Deyun Zhang</div>
+      <div class="sub-desc">Master's graduate, Mathematics, SUSTech</div>
     </div>
   </div>
 </div>
