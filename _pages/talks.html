@@ -8,82 +8,68 @@ author_profile: false
 {% include base_path %}
 
 <style>
-  .talk-section { margin-bottom: 2rem; }
+  .talk-section { margin-bottom: 2.15rem; }
   .talk-section h2 {
-    font-size: 1.1rem !important;
-    font-weight: 700;
-    letter-spacing: -.01em;
-    color: #1d1d1f;
-    border-bottom: 2px solid #1d1d1f !important;
-    padding-bottom: .4em !important;
-    margin-bottom: .6rem !important;
-    margin-top: 0 !important;
+    margin-top: 2rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .talk-section:first-of-type h2 {
+    margin-top: 0.75rem !important;
   }
   .talk-section hr { display: none; }
 
   .talk-entry {
-    padding: .55rem .8rem;
-    margin-bottom: .4rem;
-    border-radius: 10px;
-    border: 1px solid rgba(0,0,0,.06);
-    background: #fff;
-    display: flex;
-    gap: .6rem;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid rgba(228, 223, 215, 0.65);
     align-items: baseline;
-    flex-wrap: wrap;
-    transition: border-color .15s, box-shadow .15s;
   }
-  .talk-entry:hover {
-    border-color: rgba(0,0,0,.12);
-    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  .talk-entry:last-child {
+    border-bottom: none;
   }
 
   .talk-label {
-    font-size: .72rem;
-    font-weight: 700;
-    color: #8b5cf6;
-    min-width: 1.6rem;
-    flex-shrink: 0;
+    font-family: var(--ed-sans);
     font-variant-numeric: tabular-nums;
-    font-family: "SF Mono", "Fira Code", monospace;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ed-muted);
   }
-  .talk-body { flex: 1; min-width: 0; }
+  .talk-body { min-width: 0; }
 
   .talk-title {
-    font-size: .92rem;
-    font-weight: 600;
-    color: #1d1d1f;
-    line-height: 1.35;
+    font-family: var(--ed-serif);
+    font-size: 1.04rem;
+    font-weight: 500;
+    color: var(--ed-ink);
+    line-height: 1.38;
   }
 
   .talk-meta {
-    font-size: .82rem;
-    line-height: 1.35;
-    color: #52525b;
-    margin-top: .15rem;
+    font-size: 0.89rem;
+    line-height: 1.48;
+    color: var(--ed-muted);
+    margin-top: 0.15rem;
   }
 
   .talk-links {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: .25rem;
-    margin-left: .4rem;
+    margin-left: 0.35rem;
   }
   .talk-link {
-    display: inline-flex;
-    align-items: center;
-    padding: .12rem .5rem;
-    border: 1px solid rgba(138, 91, 16, 0.18);
-    border-radius: 980px;
-    background: #fff5dd;
-    color: #8a5b10 !important;
-    font-size: .7rem;
-    font-weight: 600;
-    line-height: 1.2;
-    text-decoration: none !important;
-    transition: background .15s;
+    font-size: 0.85rem !important;
+    white-space: nowrap;
   }
-  .talk-link:hover { background: #ffefcc; }
+  .talk-link::before { content: "["; color: var(--ed-muted); }
+  .talk-link::after { content: "]"; color: var(--ed-muted); }
+
+  @media (max-width: 680px) {
+    .talk-entry {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
 </style>
 
 <div class="inner-page">
