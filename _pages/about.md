@@ -7,725 +7,648 @@ redirect_from:
   - /about.html
 ---
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
 <style>
-/* ══════════════════════════════════════════════════
-   RESET — kill all theme defaults in splash
-   ══════════════════════════════════════════════════ */
-.splash .page__content {
-  font-family: -apple-system, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Inter", "Segoe UI", sans-serif;
-  max-width: none !important; padding: 0 !important; margin: 0 !important;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-.splash .page__content p,
-.splash .page__content h1,
-.splash .page__content h2,
-.splash .page__content h3,
-.splash .page__content h4 {
-  margin: 0 !important; padding: 0 !important; border: none !important;
-}
-.splash .page__content a { text-decoration: none; }
+  :root {
+    --ed-bg: #FAF8F5;
+    --ed-surface: #F2EFE9;
+    --ed-ink: #1C1B19;
+    --ed-ink-2: #3A3835;
+    --ed-muted: #6E6A63;
+    --ed-accent: #003366;
+    --ed-accent-hover: #001F3F;
+    --ed-rule: #E4DFD7;
+    --ed-serif: "Newsreader", "Source Serif 4", Georgia, serif;
+    --ed-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
 
-/* ══════════════════════════════════════════════════
-   DESIGN TOKENS — Light theme
-   ══════════════════════════════════════════════════ */
-:root {
-  --bg-white: #ffffff;
-  --bg-snow: #f8f8fa;
-  --bg-warm: #f2f0ed;
-  --text-black: #111111;
-  --text-body: #333333;
-  --text-muted: #666666;
-  --text-light: #999999;
-  --accent: #7c3aed;
-  --accent-light: #ede9fe;
-  --accent-hover: #6d28d9;
-  --accent-bg: rgba(124,58,237,.06);
-  --border: rgba(0,0,0,.08);
-  --border-hover: rgba(0,0,0,.15);
-  --radius: 12px;
-  --transition: .2s cubic-bezier(.4,0,.2,1);
-}
+  html {
+    font-size: 16px !important;
+    background-color: var(--ed-bg) !important;
+    scroll-behavior: smooth;
+  }
 
-/* ══════════════════════════════════════════════════
-   SECTION SYSTEM
-   ══════════════════════════════════════════════════ */
-.sec {
-  width: 100%;
-  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 5vw, 6rem);
-}
-.sec-in {
-  max-width: 960px;
-  width: 100%;
-  margin: 0 auto;
-}
+  body {
+    background-color: var(--ed-bg) !important;
+    color: var(--ed-ink-2) !important;
+    font-family: var(--ed-sans) !important;
+    font-size: 0.98rem !important;
+    line-height: 1.6 !important;
+    padding-bottom: 0 !important;
+    margin: 0 !important;
+  }
 
-/* Section backgrounds */
-.s-white { background: var(--bg-white); }
-.s-snow { background: var(--bg-snow); }
-.s-warm { background: var(--bg-warm); }
-.s-accent { background: #1e1035; }
+  #main,
+  .page__footer {
+    animation: none !important;
+    opacity: 1 !important;
+  }
 
-/* Force black text everywhere on splash */
-.s-white h2, .s-white h3, .s-white p, .s-white div, .s-white span,
-.s-snow h2, .s-snow h3, .s-snow p, .s-snow div, .s-snow span,
-.s-warm h2, .s-warm h3, .s-warm p, .s-warm div, .s-warm span {
-  color: var(--text-black);
-}
+  #main {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
 
-/* ══════════════════════════════════════════════════
-   SECTION HEADERS
-   ══════════════════════════════════════════════════ */
-.label {
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--accent) !important;
-  margin-bottom: .4rem;
-}
-.heading {
-  font-size: clamp(1.5rem, 3vw, 2.2rem) !important;
-  font-weight: 700 !important;
-  letter-spacing: -.03em;
-  line-height: 1.1;
-  color: var(--text-black) !important;
-}
-.subtext {
-  margin-top: .4rem;
-  font-size: .95rem;
-  line-height: 1.5;
-  color: var(--text-muted) !important;
-}
+  article.splash,
+  article.splash .page__inner-wrap,
+  .splash .page__content {
+    float: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
 
-/* ══════════════════════════════════════════════════
-   HERO
-   ══════════════════════════════════════════════════ */
-.hero {
-  padding-top: clamp(2.5rem, 6vw, 5rem);
-  padding-bottom: clamp(2rem, 4vw, 3.5rem);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  top: -40%; left: 50%; transform: translateX(-50%);
-  width: 800px; height: 500px;
-  background: radial-gradient(ellipse, rgba(124,58,237,.05) 0%, transparent 70%);
-  pointer-events: none;
-}
-.hero .sec-in {
-  position: relative; z-index: 1;
-  display: flex; flex-direction: column; align-items: center;
-}
+  /* Flat warm-paper masthead */
+  .masthead {
+    background-color: var(--ed-bg) !important;
+    border-bottom: 1px solid var(--ed-rule) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
 
-.hero-id {
-  display: flex; align-items: center; gap: .8rem;
-  margin-bottom: 1.5rem;
-}
-.hero-photo {
-  width: 60px; height: 60px;
-  border-radius: 50%; object-fit: cover;
-  border: 2px solid rgba(0,0,0,.08);
-  box-shadow: 0 2px 12px rgba(0,0,0,.08);
-}
-.hero-meta { text-align: left; }
-.hero-name {
-  font-size: 1.15rem; font-weight: 700;
-  color: var(--text-black) !important;
-}
-.hero-aff {
-  font-size: .85rem;
-  color: var(--text-muted) !important;
-  margin-top: .05rem;
-}
-.hero-aff a { color: var(--text-muted) !important; font-weight: 500; transition: color var(--transition); }
-.hero-aff a:hover { color: var(--accent) !important; }
+  .masthead__inner-wrap {
+    max-width: 800px !important;
+    margin: 0 auto !important;
+    padding: 0.85rem 1.5rem !important;
+    font-family: var(--ed-sans) !important;
+  }
 
-.hero-tagline {
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--text-body) !important;
-  max-width: 700px;
-  white-space: nowrap;
-}
+  .greedy-nav {
+    background: transparent !important;
+  }
 
-.hero-announcement {
-  display: inline-flex; align-items: center;
-  gap: .4rem;
-  margin-top: 1.2rem;
-  padding: .4rem 1rem;
-  border-radius: 980px;
-  background: var(--accent-light);
-  border: 1px solid rgba(124,58,237,.15);
-  font-size: .82rem;
-  color: var(--accent) !important;
-  font-weight: 600;
-}
-.hero-announcement strong { color: var(--accent) !important; }
-.hero-announcement a {
-  color: var(--accent) !important;
-  font-weight: 600;
-  text-decoration: underline !important;
-  text-underline-offset: 2px;
-}
+  .greedy-nav a {
+    font-family: var(--ed-sans) !important;
+    color: var(--ed-ink-2) !important;
+    font-size: 0.92rem !important;
+    font-weight: 400 !important;
+    text-decoration: none !important;
+    margin: 0 0.85rem !important;
+    padding: 0.35rem 0 !important;
+  }
 
-.hero-cta {
-  display: flex; gap: .5rem;
-  margin-top: 1.5rem;
-}
+  .greedy-nav a:hover {
+    color: var(--ed-accent) !important;
+    text-decoration: underline !important;
+    text-decoration-color: var(--ed-accent) !important;
+    text-underline-offset: 4px !important;
+  }
 
-/* Buttons */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  height: 2.5rem; padding: 0 1.4rem;
-  border-radius: 980px;
-  font-size: .88rem; font-weight: 600;
-  cursor: pointer;
-  text-decoration: none !important;
-  transition: all var(--transition);
-}
-.btn-primary {
-  background: var(--text-black);
-  color: #fff !important;
-}
-.splash .page__content .btn-primary,
-.splash .page__content .btn-primary:hover {
-  color: #fff !important;
-  text-decoration: none !important;
-}
-.btn-primary:hover {
-  background: #000;
-  box-shadow: 0 4px 16px rgba(0,0,0,.15);
-  transform: translateY(-1px);
-}
-.btn-secondary {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-body) !important;
-}
-.splash .page__content .btn-secondary,
-.splash .page__content .btn-secondary:hover {
-  color: var(--text-body) !important;
-  text-decoration: none !important;
-}
-.btn-secondary:hover {
-  border-color: var(--border-hover);
-  background: rgba(0,0,0,.02);
-}
+  .greedy-nav .visible-links li:first-child a {
+    font-family: var(--ed-serif) !important;
+    font-size: 1.15rem !important;
+    font-weight: 500 !important;
+    color: var(--ed-ink) !important;
+    letter-spacing: -0.01em !important;
+    margin-left: 0 !important;
+  }
 
-/* ══════════════════════════════════════════════════
-   RESEARCH AREAS — cards
-   ══════════════════════════════════════════════════ */
-.cards {
-  display: grid;
-  gap: .8rem;
-  margin-top: 1.2rem;
-}
-@media (min-width: 700px) {
-  .cards { grid-template-columns: repeat(3, 1fr); }
-}
-.card {
-  padding: 1.2rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: #fff;
-  transition: border-color var(--transition), box-shadow var(--transition);
-}
-.card:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 4px 16px rgba(0,0,0,.06);
-}
-.card-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-black) !important;
-  letter-spacing: -.01em;
-}
-.card-desc {
-  font-size: .85rem;
-  line-height: 1.5;
-  color: var(--text-muted) !important;
-  margin-top: .25rem;
-}
-.card-tags {
-  margin-top: .5rem;
-  font-size: .75rem;
-  color: var(--text-light) !important;
-}
+  .greedy-nav .visible-links li:first-child a:hover {
+    color: var(--ed-accent) !important;
+    text-decoration: none !important;
+  }
 
-/* ══════════════════════════════════════════════════
-   SELECTED WORK — featured + grid
-   ══════════════════════════════════════════════════ */
-.featured {
-  margin-top: 1rem;
-  padding: 1.2rem;
-  border-radius: var(--radius);
-  background: var(--accent-bg);
-  border: 1px solid rgba(124,58,237,.1);
-}
-.feat-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text-black) !important;
-}
-.feat-desc {
-  font-size: .85rem;
-  line-height: 1.5;
-  color: var(--text-muted) !important;
-  margin-top: .2rem;
-}
-.cites {
-  display: flex; flex-wrap: wrap;
-  gap: .25rem;
-  margin-top: .5rem;
-}
-.cite {
-  display: inline-flex; align-items: center;
-  padding: .2rem .5rem;
-  border-radius: 6px;
-  background: #fff;
-  border: 1px solid var(--border);
-  color: var(--text-body) !important;
-  font-size: .72rem;
-  font-weight: 500;
-  font-family: "SF Mono", "Fira Code", monospace;
-  text-decoration: none !important;
-  transition: all var(--transition);
-}
-.cite:hover {
-  background: var(--accent-light);
-  border-color: rgba(124,58,237,.2);
-  color: var(--accent) !important;
-}
+  .greedy-nav .visible-links li:last-child a {
+    margin-right: 0 !important;
+  }
 
-.sub-grid {
-  display: grid; gap: .8rem;
-  margin-top: .8rem;
-}
-@media (min-width: 700px) {
-  .sub-grid { grid-template-columns: repeat(3, 1fr); }
-}
-.sub-title {
-  font-size: .9rem; font-weight: 700;
-  color: var(--text-black) !important;
-}
-.sub-title a {
-  color: var(--text-black) !important;
-  text-decoration: none !important;
-  transition: color var(--transition);
-}
-.sub-title a:hover { color: var(--accent) !important; }
-.sub-desc {
-  font-size: .78rem; line-height: 1.4;
-  color: var(--text-light) !important;
-  margin-top: .1rem;
-}
+  /* Clean warm-paper footer */
+  .page__footer {
+    position: static !important;
+    margin-top: 0 !important;
+    background-color: var(--ed-bg) !important;
+    border-top: 1px solid var(--ed-rule) !important;
+    color: var(--ed-muted) !important;
+  }
 
-.view-all {
-  margin-top: 1rem; text-align: center;
-}
-.view-all a {
-  font-size: .85rem; font-weight: 500;
-  color: var(--accent) !important;
-  text-decoration: none !important;
-  transition: color var(--transition);
-}
-.view-all a:hover { color: var(--accent-hover) !important; }
-.view-all a::after { content: " →"; }
+  .page__footer footer {
+    max-width: 800px !important;
+    margin: 0 auto !important;
+    padding: 1.35rem 1.5rem 1.85rem !important;
+  }
 
-/* ══════════════════════════════════════════════════
-   UPDATES — clean rows
-   ══════════════════════════════════════════════════ */
-.timeline {
-  margin-top: .8rem;
-}
-.tl-row {
-  display: flex;
-  gap: 1.2rem;
-  padding: .5rem 0;
-  border-bottom: 1px solid var(--border);
-  align-items: baseline;
-}
-.tl-row:first-child { border-top: 1px solid var(--border); }
-.tl-date {
-  font-size: .75rem; font-weight: 600;
-  color: var(--text-light);
-  min-width: 72px; flex-shrink: 0;
-  font-family: "SF Mono", "Fira Code", monospace;
-}
-.tl-title {
-  font-size: .88rem; font-weight: 600;
-  color: var(--text-black) !important;
-  line-height: 1.3;
-}
-.tl-title a { color: var(--text-black) !important; text-decoration: none !important; transition: color var(--transition); }
-.tl-title a:hover { color: var(--accent) !important; }
-.tl-venue {
-  font-size: .75rem;
-  color: var(--text-muted);
-  margin-top: .05rem;
-}
-.tl-badge {
-  display: inline-flex;
-  padding: .1rem .4rem;
-  border-radius: 4px;
-  font-size: .6rem; font-weight: 700;
-  letter-spacing: .03em; text-transform: uppercase;
-  background: var(--accent-light);
-  color: var(--accent);
-  margin-left: .3rem; vertical-align: middle;
-}
+  .page__footer-copyright,
+  .page__footer-follow li {
+    font-family: var(--ed-sans) !important;
+    color: var(--ed-muted) !important;
+  }
 
-/* ══════════════════════════════════════════════════
-   JOIN — accent-highlighted section
-   ══════════════════════════════════════════════════ */
-.join {
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-.join .sec-in {
-  position: relative; z-index: 1;
-  display: flex; flex-direction: column; align-items: center;
-}
-/* Force white text in accent section */
-.s-accent h2, .s-accent p, .s-accent div, .s-accent span {
-  color: #fff;
-}
-.join-heading {
-  font-size: clamp(1.8rem, 4vw, 2.8rem) !important;
-  font-weight: 700 !important;
-  letter-spacing: -.035em;
-  color: #fff !important;
-  line-height: 1.05;
-}
-.join-sub {
-  margin-top: .5rem;
-  font-size: .95rem;
-  color: rgba(255,255,255,.85) !important;
-  line-height: 1.5;
-}
+  .page__footer a {
+    color: var(--ed-muted) !important;
+    font-weight: 400 !important;
+    text-decoration: underline !important;
+    text-decoration-color: rgba(110, 106, 99, 0.35) !important;
+    text-underline-offset: 3px !important;
+  }
 
-.perks {
-  display: grid; gap: .3rem;
-  margin-top: 1rem;
-  text-align: left;
-  max-width: 440px; width: 100%;
-}
-.perk {
-  display: flex; align-items: baseline; gap: .4rem;
-  font-size: .86rem; line-height: 1.35;
-  color: rgba(255,255,255,.92) !important;
-}
-.perk::before {
-  content: "";
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: #fff;
-  flex-shrink: 0;
-  margin-top: .4em;
-}
+  .page__footer a:hover {
+    color: var(--ed-accent) !important;
+    text-decoration-color: var(--ed-accent) !important;
+  }
 
-.roles {
-  display: flex; gap: .3rem;
-  justify-content: center;
-  margin-top: 1rem;
-}
-.role {
-  padding: .25rem .75rem;
-  border-radius: 6px;
-  background: rgba(124,58,237,.3);
-  border: 1px solid rgba(124,58,237,.5);
-  font-size: .78rem; font-weight: 600;
-  color: rgba(255,255,255,.9) !important;
-}
+  /* Editorial Home Layout */
+  .ed-wrap {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2.6rem 1.5rem 3rem;
+    font-family: var(--ed-sans);
+    color: var(--ed-ink-2);
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
 
-.join-cta { margin-top: 1.2rem; }
-.btn-accent {
-  background: var(--accent);
-  color: #fff !important;
-  font-weight: 700;
-}
-.splash .page__content .btn-accent,
-.splash .page__content .btn-accent:hover {
-  color: #fff !important;
-  text-decoration: none !important;
-}
-.btn-accent:hover {
-  background: var(--accent-hover);
-  box-shadow: 0 4px 24px rgba(124,58,237,.3);
-  transform: translateY(-1px);
-}
+  .ed-wrap a {
+    color: var(--ed-accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 51, 102, 0.28);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  }
 
-.join-links {
-  display: flex; gap: .8rem;
-  margin-top: .8rem;
-}
-.join-links a {
-  font-size: .78rem; font-weight: 500;
-  color: rgba(255,255,255,.7) !important;
-  text-decoration: none !important;
-  transition: color var(--transition);
-}
-.join-links a:hover { color: #fff !important; }
+  .ed-wrap a:hover {
+    color: var(--ed-accent-hover);
+    text-decoration-color: var(--ed-accent-hover);
+  }
 
-/* ══════════════════════════════════════════════════
-   RESPONSIVE
-   ══════════════════════════════════════════════════ */
-@media (max-width: 700px) {
-  .sec { padding: 1.5rem 1rem; }
-  .hero-id { flex-direction: column; text-align: center; }
-  .hero-meta { text-align: center; }
-  .tl-row { flex-direction: column; gap: .1rem; }
-  .tl-date { min-width: auto; }
-}
+  .ed-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 128px;
+    gap: 2rem;
+    align-items: start;
+  }
 
-/* Skip nav */
-.skip-nav {
-  position: absolute; top: -100%;
-  left: 50%; transform: translateX(-50%);
-  padding: .5rem 1.2rem; border-radius: 980px;
-  background: var(--accent); color: #fff !important;
-  font-size: .82rem; font-weight: 600;
-  text-decoration: none !important; z-index: 9999;
-}
-.skip-nav:focus { top: .8rem; }
+  .ed-title {
+    font-family: var(--ed-serif);
+    font-size: 2.2rem;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ed-ink);
+    margin: 0 0 0.35rem;
+    letter-spacing: -0.015em;
+  }
+
+  .ed-role {
+    font-size: 0.96rem;
+    color: var(--ed-muted);
+    margin: 0 0 1rem;
+  }
+
+  .ed-role a {
+    color: var(--ed-ink-2);
+    text-decoration-color: rgba(58, 56, 53, 0.25);
+  }
+
+  .ed-role a:hover {
+    color: var(--ed-accent);
+    text-decoration-color: var(--ed-accent);
+  }
+
+  .ed-bio {
+    margin: 0 0 1rem;
+    color: var(--ed-ink-2);
+  }
+
+  .ed-links {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ed-muted);
+    line-height: 1.7;
+  }
+
+  .ed-sep {
+    margin: 0 0.4rem;
+    color: var(--ed-muted);
+    opacity: 0.65;
+  }
+
+  .ed-portrait-wrap {
+    margin-top: 0.25rem;
+  }
+
+  .ed-portrait-img {
+    display: block;
+    width: 128px;
+    height: 152px;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 3px;
+    border: 1px solid var(--ed-rule);
+    background-color: var(--ed-surface);
+  }
+
+  .ed-section {
+    margin-top: 2.15rem;
+    padding-top: 1.65rem;
+    border-top: 1px solid var(--ed-rule);
+  }
+
+  .ed-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .ed-heading {
+    font-family: var(--ed-serif);
+    font-size: 1.42rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--ed-ink);
+    margin: 0;
+    letter-spacing: -0.01em;
+    border-bottom: none;
+  }
+
+  .ed-section > .ed-heading {
+    margin-bottom: 0.95rem;
+  }
+
+  .ed-more {
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  /* Research one-liners */
+  .ed-research-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ed-research-list li {
+    font-size: 0.94rem;
+    color: var(--ed-ink-2);
+    line-height: 1.55;
+  }
+
+  .ed-research-list li + li {
+    margin-top: 0.45rem;
+  }
+
+  .ed-research-list strong {
+    font-weight: 600;
+    color: var(--ed-ink);
+  }
+
+  /* News & Teaching rows */
+  .ed-dated-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ed-dated-row {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.28rem 0;
+    align-items: baseline;
+  }
+
+  .ed-row-date {
+    font-family: var(--ed-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.86rem;
+    color: var(--ed-muted);
+    white-space: nowrap;
+  }
+
+  .ed-row-body {
+    color: var(--ed-ink-2);
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+
+  .ed-row-body strong {
+    color: var(--ed-ink);
+    font-weight: 600;
+  }
+
+  /* Selected Publications */
+  .ed-pub-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ed-pub-item {
+    padding: 0.55rem 0;
+  }
+
+  .ed-pub-item + .ed-pub-item {
+    border-top: 1px solid rgba(228, 223, 215, 0.55);
+  }
+
+  .ed-pub-title {
+    font-family: var(--ed-serif);
+    font-size: 1.04rem;
+    font-weight: 500;
+    color: var(--ed-ink);
+    line-height: 1.35;
+    margin-bottom: 0.15rem;
+  }
+
+  .ed-pub-meta {
+    font-size: 0.88rem;
+    color: var(--ed-muted);
+    line-height: 1.45;
+  }
+
+  .ed-pub-meta .ed-me {
+    font-weight: 600;
+    color: var(--ed-ink);
+  }
+
+  .ed-pub-links {
+    margin-left: 0.35rem;
+  }
+
+  .ed-pub-links a {
+    font-size: 0.85rem;
+    margin-right: 0.35rem;
+  }
+
+  /* Group */
+  .ed-group-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ed-ink);
+    margin: 0 0 0.55rem;
+  }
+
+  .ed-group-label-spaced {
+    margin-top: 1.25rem;
+  }
+
+  .ed-members-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 1.75rem;
+  }
+
+  .ed-member-line {
+    font-size: 0.92rem;
+    color: var(--ed-ink);
+  }
+
+  .ed-member-line span {
+    color: var(--ed-muted);
+    font-size: 0.88rem;
+  }
+
+  .ed-affiliated-line {
+    margin: 0;
+    font-size: 0.91rem;
+    color: var(--ed-ink-2);
+    line-height: 1.65;
+  }
+
+  .ed-affiliated-line span {
+    color: var(--ed-muted);
+  }
+
+  /* Openings */
+  .ed-positions-box {
+    background-color: var(--ed-surface);
+    border-left: 2px solid var(--ed-accent);
+    padding: 1.05rem 1.35rem;
+  }
+
+  .ed-positions-box p {
+    margin: 0 0 0.55rem;
+    font-size: 0.93rem;
+    line-height: 1.58;
+    color: var(--ed-ink-2);
+  }
+
+  .ed-positions-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .ed-positions-box strong {
+    color: var(--ed-ink);
+    font-weight: 600;
+  }
+
+  .ed-positions-links {
+    font-size: 0.88rem;
+    color: var(--ed-muted);
+  }
+
+  @media (max-width: 680px) {
+    .ed-wrap {
+      padding: 1.85rem 1.25rem 2.25rem;
+    }
+
+    .masthead__inner-wrap,
+    .page__footer footer {
+      padding-left: 1.25rem !important;
+      padding-right: 1.25rem !important;
+    }
+
+    .ed-intro-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .ed-portrait-wrap {
+      order: -1;
+      margin-top: 0;
+    }
+
+    .ed-portrait-img {
+      width: 112px;
+      height: 132px;
+    }
+
+    .ed-title {
+      font-size: 1.95rem;
+    }
+
+    .ed-dated-row {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+      padding: 0.35rem 0;
+    }
+
+    .ed-members-grid {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+
+    .ed-positions-box {
+      padding: 0.95rem 1.1rem;
+    }
+  }
 </style>
 
-<a class="skip-nav" href="#research">Skip to research</a>
-
-<!-- ════ HERO ════ -->
-<section class="sec s-white hero" aria-label="Introduction">
-<div class="sec-in">
-
-  <div class="hero-id">
-    <img class="hero-photo" src="{{ '/images/yuwen_photo.jpg' | relative_url }}" alt="Yuwen Huang">
-    <div class="hero-meta">
-      <div class="hero-name">Yuwen Huang</div>
-      <div class="hero-aff">Assistant Professor, <a href="https://dsa.hkust-gz.edu.cn/">DSA Thrust, HKUST (Guangzhou)</a></div>
-      <div class="hero-aff"><a href="mailto:yuwenhuang@hkust-gz.edu.cn">yuwenhuang (at) hkust-gz.edu.cn</a></div>
-    </div>
-  </div>
-
-  <p class="hero-tagline">Provable algorithms for inference, optimization, and quantum computation.</p>
-
-  <div class="hero-announcement">
-    <strong>May 2026</strong> — Started as Assistant Professor at <a href="https://www.hkust-gz.edu.cn/">HKUST (Guangzhou)</a>
-  </div>
-
-  <div class="hero-cta">
-    <a class="btn btn-primary" href="#positions">Open positions</a>
-    <a class="btn btn-secondary" href="#research">Research</a>
-  </div>
-
-</div>
-</section>
-
-<!-- ════ RESEARCH ════ -->
-<section class="sec s-snow" aria-label="Research areas">
-<div class="sec-in">
-  <div class="label">Research</div>
-  <h2 class="heading">Three core areas</h2>
-  <div class="cards">
-    <div class="card">
-      <div class="card-title">Structured inference</div>
-      <div class="card-desc">Bethe methods, graph covers, and message passing for counting and inference on graphical models.</div>
-      <div class="card-tags">Uncertainty · Counting · Graph covers</div>
-    </div>
-    <div class="card">
-      <div class="card-title">Provable optimization</div>
-      <div class="card-desc">Permanent bounds and algorithmic guarantees for hard combinatorial problems.</div>
-      <div class="card-tags">Convex / nonconvex · Permanent bounds</div>
-    </div>
-    <div class="card">
-      <div class="card-title">Quantum &amp; tensors</div>
-      <div class="card-desc">Tensor networks and distributed quantum systems for scalable computation.</div>
-      <div class="card-tags">Tensor networks · Quantum systems</div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- ════ SELECTED WORK ════ -->
-<section class="sec s-white" id="research" aria-label="Selected work">
-<div class="sec-in">
-  <div class="label">Selected work</div>
-  <h2 class="heading">Representative papers</h2>
-  <div class="featured">
-    <div class="feat-title">Graphical models and Bethe methods</div>
-    <div class="feat-desc">Graph covers and Bethe approximation for inference and counting — our longest-running thread.</div>
-    <div class="cites">
-      <a class="cite" href="https://ieeexplore.ieee.org/document/9174508/">ISIT'20</a>
-      <a class="cite" href="https://arxiv.org/abs/2107.01816">ISIT'21</a>
-      <a class="cite" href="https://ieeexplore.ieee.org/document/9965874/">ITW'22</a>
-      <a class="cite" href="https://arxiv.org/abs/2306.02280">ISIT'23</a>
-      <a class="cite" href="https://ieeexplore.ieee.org/document/10619603/">ISIT'24</a>
-      <a class="cite" href="https://arxiv.org/abs/2306.02280">TIT'24</a>
-      <a class="cite" href="https://arxiv.org/abs/2506.16250">TIT-sub</a>
-    </div>
-  </div>
-  <div class="sub-grid">
-    <div>
-      <div class="sub-title">Tensor methods</div>
-      <div class="sub-desc">Tensor-network methods for high-dimensional computation.</div>
-      <div class="cites">
-        <a class="cite" href="https://arxiv.org/abs/2107.01816">ISIT'21</a>
-        <a class="cite" href="https://arxiv.org/abs/2506.16250">TIT-sub</a>
-        <a class="cite" href="https://arxiv.org/abs/2508.05712">ICML'25</a>
-        <a class="cite" href="https://arxiv.org/abs/2603.07673">Q-sub</a>
+<div class="ed-wrap">
+  <section aria-label="Biography">
+    <div class="ed-intro-grid">
+      <div>
+        <h1 class="ed-title">Yuwen Huang</h1>
+        <p class="ed-role">
+          Assistant Professor · <a href="https://dsa.hkust-gz.edu.cn/">DSA Thrust</a>, <a href="https://www.hkust-gz.edu.cn/">HKUST (Guangzhou)</a>
+        </p>
+        <p class="ed-bio">
+          Assistant Professor at HKUST (Guangzhou) since May 2026. Previously a postdoc in CSE at CUHK with <a href="https://www.cse.cuhk.edu.hk/~cslui/">John C.S. Lui</a>, and Ph.D. in Information Engineering at CUHK with <a href="https://sites.google.com/site/pascalvontobel/">Pascal O. Vontobel</a>. I work on provable algorithms for graphical models, quantum information, and machine learning.
+        </p>
+        <p class="ed-links">
+          <a href="mailto:yuwenhuang@hkust-gz.edu.cn">yuwenhuang (at) hkust-gz.edu.cn</a><span class="ed-sep">·</span>
+          <a href="https://scholar.google.com/citations?user=9A1utW0AAAAJ">Google Scholar</a><span class="ed-sep">·</span>
+          <a href="/cv/">CV</a><span class="ed-sep">·</span>
+          <a href="/publications/">Publications</a><span class="ed-sep">·</span>
+          <a href="#positions">Openings ↓</a>
+        </p>
+      </div>
+      <div class="ed-portrait-wrap">
+        <img class="ed-portrait-img" src="/images/yuwen_photo.jpg" alt="Yuwen Huang">
       </div>
     </div>
-    <div>
-      <div class="sub-title">Optimization</div>
-      <div class="sub-desc">Permanent bounds for hard problems.</div>
-      <div class="cites">
-        <a class="cite" href="https://arxiv.org/abs/2306.02280">ISIT'23</a>
-        <a class="cite" href="https://arxiv.org/abs/2306.02280">TIT'24</a>
-        <a class="cite" href="https://arxiv.org/abs/2508.05712">ICML'25</a>
-      </div>
+  </section>
+
+  <section class="ed-section" id="research">
+    <h2 class="ed-heading">Research</h2>
+    <ul class="ed-research-list">
+      <li><strong>Graphical Models</strong> — Bethe methods, graph covers, and permanent bounds for inference.</li>
+      <li><strong>Quantum &amp; Tensors</strong> — Distributed quantum optimization, quantum MDPs, and qLDPC decoding.</li>
+      <li><strong>Efficient ML</strong> — Provably linear-time attention, LLM pruning, and bandit learning.</li>
+    </ul>
+  </section>
+
+  <section class="ed-section" id="news">
+    <h2 class="ed-heading">News</h2>
+    <ul class="ed-dated-list">
+      <li class="ed-dated-row">
+        <span class="ed-row-date">Oct 2026</span>
+        <span class="ed-row-body"><a href="/publication/bethe-partition-function-graph-covers-extended">Double-edge factor graphs &amp; Bethe partition function</a> accepted to <em>IEEE TIT</em>.</span>
+      </li>
+      <li class="ed-dated-row">
+        <span class="ed-row-date">Sep 2026</span>
+        <span class="ed-row-body">Two papers accepted to <em>NeurIPS 2026</em>: <a href="/publication/block-obs-gs">Block-OBS-GS</a> &amp; <a href="/publication/parametric-bandits-coarsened-feedback">Parametric Bandits</a>.</span>
+      </li>
+      <li class="ed-dated-row">
+        <span class="ed-row-date">Jul 2026</span>
+        <span class="ed-row-body">Awarded two PI grants (Guangzhou &amp; Guangdong Education Bureaus).</span>
+      </li>
+      <li class="ed-dated-row">
+        <span class="ed-row-date">May 2026</span>
+        <span class="ed-row-body">Joined HKUST (Guangzhou) as Assistant Professor; <a href="/publication/plash-linear-attention">PLASH</a> accepted to <em>ICML 2026</em>.</span>
+      </li>
+      <li class="ed-dated-row">
+        <span class="ed-row-date">Mar 2026</span>
+        <span class="ed-row-body"><a href="/publication/scalable-distributed-quantum-optimization-factor-graph">Distributed quantum optimization</a> submitted to <em>Quantum</em> (<a href="https://arxiv.org/abs/2603.07673">arXiv</a>).</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="ed-section" id="publications">
+    <div class="ed-section-head">
+      <h2 class="ed-heading">Selected Publications</h2>
+      <a class="ed-more" href="/publications/">All publications →</a>
     </div>
-    <div>
-      <div class="sub-title">Quantum systems</div>
-      <div class="sub-desc">Distributed quantum optimization.</div>
-      <div class="cites">
-        <a class="cite" href="https://arxiv.org/abs/2603.07673">Q-sub</a>
-      </div>
+    <ol class="ed-pub-list">
+      <li class="ed-pub-item">
+        <div class="ed-pub-title">Graph-Cover-based Characterization of the Bethe Partition Function of Double-Edge Factor Graphs</div>
+        <div class="ed-pub-meta">
+          <span class="ed-me">Y. Huang</span>, P. O. Vontobel · <em>IEEE TIT</em>, 2026 (accepted)
+          <span class="ed-pub-links"><a href="https://arxiv.org/abs/2506.16250">[arXiv]</a></span>
+        </div>
+      </li>
+      <li class="ed-pub-item">
+        <div class="ed-pub-title">Block-OBS-GS: Exact Per-Block Joint Brain Surgery with Gauss–Seidel Refinement for LLM Pruning</div>
+        <div class="ed-pub-meta">
+          <span class="ed-me">Y. Huang</span>, X. Pan · <em>NeurIPS 2026</em>
+          <span class="ed-pub-links"><a href="/files/main_huang_pan_neurips2026.pdf">[PDF]</a><a href="/files/poster_huang_pan_neurips2026.pdf">[Poster]</a></span>
+        </div>
+      </li>
+      <li class="ed-pub-item">
+        <div class="ed-pub-title">Near-Optimal Learning in Parametric Bandits with Action-Dependent Coarsened Feedback</div>
+        <div class="ed-pub-meta">
+          Z. Li, M. Liu, <span class="ed-me">Y. Huang</span>, C. Wen, J. Su, C. Tian, S. Qin, J. C.S. Lui · <em>NeurIPS 2026</em>
+        </div>
+      </li>
+      <li class="ed-pub-item">
+        <div class="ed-pub-title">PLASH: Provably Linear-Time Attention with Selective Higher-Order Feature Sketching</div>
+        <div class="ed-pub-meta">
+          <span class="ed-me">Y. Huang</span>, X. Pan · <em>ICML 2026</em>
+          <span class="ed-pub-links"><a href="/files/main_huang_pan_icml2026.pdf">[PDF]</a><a href="/files/poster_huang_pan_icml2026.pdf">[Poster]</a></span>
+        </div>
+      </li>
+      <li class="ed-pub-item">
+        <div class="ed-pub-title">A Scalable Distributed Quantum Optimization Framework via Factor Graph Paradigm</div>
+        <div class="ed-pub-meta">
+          <span class="ed-me">Y. Huang</span>, X. Lin, B. Luo, J. C.S. Lui · <em>Quantum</em> (submitted, 2026)
+          <span class="ed-pub-links"><a href="https://arxiv.org/abs/2603.07673">[arXiv]</a></span>
+        </div>
+      </li>
+      <li class="ed-pub-item">
+        <div class="ed-pub-title">Quantum Algorithms for Finite-Horizon Markov Decision Processes</div>
+        <div class="ed-pub-meta">
+          B. Luo, <span class="ed-me">Y. Huang</span>, J. Allcock, X. Lin, S. Zhang, J. C.S. Lui · <em>ICML 2025</em>
+          <span class="ed-pub-links"><a href="https://arxiv.org/abs/2508.05712">[arXiv]</a></span>
+        </div>
+      </li>
+      <li class="ed-pub-item">
+        <div class="ed-pub-title">Degree-M Bethe and Sinkhorn Permanent Based Bounds on the Permanent of a Non-Negative Matrix</div>
+        <div class="ed-pub-meta">
+          <span class="ed-me">Y. Huang</span>, N. Kashyap, P. O. Vontobel · <em>IEEE TIT</em>, 2024
+          <span class="ed-pub-links"><a href="https://arxiv.org/abs/2306.02280">[arXiv]</a></span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="ed-section" id="teaching">
+    <h2 class="ed-heading">Teaching</h2>
+    <ul class="ed-dated-list">
+      <li class="ed-dated-row">
+        <span class="ed-row-date">Fall 2026</span>
+        <span class="ed-row-body"><strong>DSAA 4011</strong> Advanced Machine Learning &amp; Deep Learning · <a href="/dsaa4011/">Course page</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="ed-section" id="group">
+    <h2 class="ed-heading">Group</h2>
+    <h3 class="ed-group-label">Current</h3>
+    <div class="ed-members-grid">
+      <div class="ed-member-line">Siyang Wu <span>· Ph.D. (incoming, SDU)</span></div>
+      <div class="ed-member-line">Zhaojia Wang <span>· Ph.D. (incoming, Münster)</span></div>
+      <div class="ed-member-line">Hujingyue Wang <span>· RA (HKUST)</span></div>
+      <div class="ed-member-line">Deyun Zhang <span>· RA (SUSTech)</span></div>
     </div>
-    <div>
-      <div class="sub-title">Efficient LLMs</div>
-      <div class="sub-desc">Provably linear-time attention and post-training pruning through block reconstruction and Gauss–Seidel refinement.</div>
-      <div class="cites">
-        <a class="cite" href="{{ '/publication/plash-linear-attention' | relative_url }}">ICML'26</a>
-        <a class="cite" href="{{ '/publication/block-obs-gs' | relative_url }}">NeurIPS'26</a>
-      </div>
+
+    <h3 class="ed-group-label ed-group-label-spaced">Affiliated</h3>
+    <p class="ed-affiliated-line">
+      <a href="https://liumaoli.me/">Maoli Liu</a> <span>(CUHK)</span><span class="ed-sep">·</span>
+      <a href="https://sites.google.com/view/michael-shiu">Chun Hei Shiu</a> <span>(UBC)</span><span class="ed-sep">·</span>
+      <a href="https://zeyuzhangzyz.github.io/">Zeyu Zhang</a> <span>(CUHK)</span><span class="ed-sep">·</span>
+      Yu Jiang <span>(CUHK)</span><span class="ed-sep">·</span>
+      Yingxian Hui <span>(CUHK-SZ)</span>
+    </p>
+  </section>
+
+  <section class="ed-section" id="positions">
+    <h2 class="ed-heading">Openings</h2>
+    <div class="ed-positions-box">
+      <p>
+        Recruiting <strong>Ph.D. students, RAs, and Postdocs</strong> at HKUST (Guangzhou) with full tuition and competitive stipend. Strong backgrounds in math, physics, information theory, or ML theory are welcome—email <a href="mailto:yuwenhuang@hkust-gz.edu.cn">yuwenhuang (at) hkust-gz.edu.cn</a> with CV and transcripts.
+      </p>
+      <p class="ed-positions-links">
+        <a href="https://dsa.hkust-gz.edu.cn/">DSA Thrust</a><span class="ed-sep">·</span>
+        <a href="https://www.hkust-gz.edu.cn/academics/hubs-and-thrust-areas/information-hub/">Info Hub</a><span class="ed-sep">·</span>
+        <a href="https://www.hkust-gz.edu.cn/">HKUST (GZ)</a>
+      </p>
     </div>
-  </div>
-  <div class="view-all"><a href="{{ '/publications/' | relative_url }}">All publications</a></div>
+  </section>
 </div>
-</section>
-
-<!-- ════ UPDATES ════ -->
-<section class="sec s-snow" aria-label="Latest updates">
-<div class="sec-in">
-  <div class="label">Latest</div>
-  <h2 class="heading">What's new</h2>
-  <div class="timeline">
-    <div class="tl-row">
-      <div class="tl-date">Oct 2026</div>
-      <div><div class="tl-title"><a href="{{ '/publication/bethe-partition-function-graph-covers-extended' | relative_url }}">Graph-Cover-based Characterization of the Bethe Partition Function of Double-Edge Factor Graphs</a> <span class="tl-badge">Accepted</span></div><div class="tl-venue">IEEE Transactions on Information Theory · Yuwen Huang and Pascal O. Vontobel</div></div>
-    </div>
-    <div class="tl-row">
-      <div class="tl-date">Sep 2026</div>
-      <div><div class="tl-title"><a href="{{ '/publication/parametric-bandits-coarsened-feedback' | relative_url }}">Near-Optimal Learning in Parametric Bandits with Action-Dependent Coarsened Feedback</a> <span class="tl-badge">To appear</span></div><div class="tl-venue">NeurIPS 2026, Dec. 2026 · Zhuohua Li, Maoli Liu, Yuwen Huang, Cheng Wen, Jie Su, Cong Tian, Shengchao Qin, and John C.S. Lui</div></div>
-    </div>
-    <div class="tl-row">
-      <div class="tl-date">Sep 2026</div>
-      <div><div class="tl-title"><a href="{{ '/publication/block-obs-gs' | relative_url }}">Block-OBS-GS: Exact Per-Block Joint Brain Surgery with Gauss–Seidel Refinement for LLM Pruning</a> <span class="tl-badge">To appear</span></div><div class="tl-venue">NeurIPS 2026, Dec. 2026 · Yuwen Huang and Xiang Pan</div></div>
-    </div>
-    <div class="tl-row">
-      <div class="tl-date">Jul 2026</div>
-      <div><div class="tl-title">Two research grants awarded as Principal Investigator <span class="tl-badge">New</span></div><div class="tl-venue">Guangzhou Municipal Education Bureau · Department of Education of Guangdong Province</div></div>
-    </div>
-    <div class="tl-row">
-      <div class="tl-date">May 2026</div>
-      <div><div class="tl-title">Started as Assistant Professor at HKUST (GZ)</div><div class="tl-venue">DSA Thrust, Information Hub</div></div>
-    </div>
-    <div class="tl-row">
-      <div class="tl-date">May 2026</div>
-      <div><div class="tl-title"><a href="{{ '/publication/plash-linear-attention' | relative_url }}">PLASH: Provably Linear-Time Attention</a> <span class="tl-badge">Accepted</span></div><div class="tl-venue">ICML 2026</div></div>
-    </div>
-    <div class="tl-row">
-      <div class="tl-date">Mar 2026</div>
-      <div><div class="tl-title"><a href="{{ '/publication/scalable-distributed-quantum-optimization-factor-graph' | relative_url }}">Scalable Distributed Quantum Optimization</a></div><div class="tl-venue">Submitted to Quantum</div></div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- ════ TEAM ════ -->
-<section class="sec s-white" aria-label="Team">
-<div class="sec-in">
-  <div class="label">Team</div>
-  <h2 class="heading">Current members</h2>
-  <p class="subtext">Incoming PhD students and research assistants.</p>
-  <div class="sub-grid">
-    <div>
-      <div class="sub-title">Siyang Wu</div>
-      <div class="sub-desc">Incoming PhD student · MSc in Physics, Shandong University</div>
-    </div>
-    <div>
-      <div class="sub-title">Zhaojia Wang</div>
-      <div class="sub-desc">Incoming PhD student · MSc in Mathematics, University of Münster</div>
-    </div>
-    <div>
-      <div class="sub-title">Hujingyue Wang</div>
-      <div class="sub-desc">Research assistant · MSc student, Telecommunications, HKUST</div>
-    </div>
-    <div>
-      <div class="sub-title">Deyun Zhang</div>
-      <div class="sub-desc">Research assistant · Master's graduate, Mathematics, SUSTech</div>
-    </div>
-  </div>
-
-  <h2 class="heading" style="margin-top:1.6rem !important;">Affiliated members</h2>
-  <p class="subtext">Collaborating researchers and students.</p>
-  <div class="sub-grid">
-    <div>
-      <div class="sub-title"><a href="https://liumaoli.me/">Maoli Liu</a></div>
-      <div class="sub-desc">PhD graduate, CSE, CUHK</div>
-    </div>
-    <div>
-      <div class="sub-title"><a href="https://sites.google.com/view/michael-shiu">Chun Hei Shiu</a></div>
-      <div class="sub-desc">PhD student (Year 2), ECE, UBC</div>
-    </div>
-    <div>
-      <div class="sub-title"><a href="https://zeyuzhangzyz.github.io/">Zeyu Zhang</a></div>
-      <div class="sub-desc">PhD student (Year 2), CSE, CUHK</div>
-    </div>
-    <div>
-      <div class="sub-title">Yu Jiang</div>
-      <div class="sub-desc">PhD student (Year 1), CSE, CUHK</div>
-    </div>
-    <div>
-      <div class="sub-title">Yingxian Hui</div>
-      <div class="sub-desc">Undergraduate, Mathematics, CUHK (Shenzhen)</div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- ════ JOIN ════ -->
-<section class="sec s-accent join" id="positions" aria-label="Open positions">
-<div class="sec-in">
-  <div class="label" style="color: rgba(255,255,255,.7) !important;">Open positions</div>
-  <h2 class="join-heading">Join the group</h2>
-  <p class="join-sub">Building a team at HKUST (Guangzhou).</p>
-
-  <div class="perks">
-    <div class="perk">Full tuition and competitive stipend</div>
-    <div class="perk">Mentorship targeting IEEE TIT, ISIT, ICML</div>
-    <div class="perk">Greater Bay Area research ecosystem</div>
-    <div class="perk">Small group, close advising</div>
-  </div>
-
-  <div class="roles">
-    <span class="role">RA</span>
-    <span class="role">PhD</span>
-    <span class="role">Postdoc</span>
-  </div>
-
-  <div class="join-cta">
-    <a class="btn btn-accent" href="mailto:{{ site.author.email }}">Get in touch: yuwenhuang (at) hkust-gz.edu.cn</a>
-  </div>
-
-  <div class="join-links">
-    <a href="https://dsa.hkust-gz.edu.cn/">DSA Thrust</a>
-    <a href="https://www.hkust-gz.edu.cn/academics/hubs-and-thrust-areas/information-hub/">Info Hub</a>
-    <a href="https://www.hkust-gz.edu.cn/">HKUST GZ</a>
-  </div>
-</div>
-</section>
