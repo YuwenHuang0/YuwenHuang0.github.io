@@ -12,275 +12,319 @@
 <link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-192x192.png" sizes="192x192"/>
 <link rel="manifest" href="{{ base_path }}/images/manifest.json"/>
 <link rel="icon" href="/images/favicon.ico"/>
-<meta name="theme-color" content="#ffffff"/>
+<meta name="theme-color" content="#FAF8F5"/>
 
-<!-- ═══════════ GLOBAL DESIGN SYSTEM ═══════════ -->
+<!-- Editorial typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+<!-- ═══════════ GLOBAL EDITORIAL DESIGN SYSTEM ═══════════ -->
 <style>
-/* ── Foundation ── */
 :root {
-  --text-primary: #1d1d1f;
-  --text-secondary: #6e6e73;
-  --bg-primary: #fff;
-  --bg-secondary: #f5f5f7;
-  --link-color: #06c;
-  --link-hover: #0055b3;
-  --border-color: rgba(0,0,0,.06);
-  --card-bg: #fff;
-  --font-stack: -apple-system, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Inter", "Segoe UI", sans-serif;
-  --radius: 14px;
-  --content-width: 1600px;
+  --ed-bg: #FAF8F5;
+  --ed-surface: #F2EFE9;
+  --ed-ink: #1C1B19;
+  --ed-ink-2: #3A3835;
+  --ed-muted: #6E6A63;
+  --ed-accent: #003366;
+  --ed-accent-hover: #001F3F;
+  --ed-rule: #E4DFD7;
+  --ed-serif: "Newsreader", "Source Serif 4", Georgia, serif;
+  --ed-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  font-size: 16px !important;
+  background-color: var(--ed-bg) !important;
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: var(--font-stack) !important;
+  font-family: var(--ed-sans) !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: var(--text-primary);
-  background: var(--bg-primary);
+  color: var(--ed-ink-2) !important;
+  background-color: var(--ed-bg) !important;
+  font-size: 0.98rem !important;
+  line-height: 1.6 !important;
+  padding-bottom: 0 !important;
+  margin: 0 !important;
 }
 
-/* ── Masthead — frosted, edge-to-edge ── */
+.masthead,
+#main,
+.page__footer {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+#main {
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* ── Masthead — flat warm paper ── */
 .masthead {
-  background: rgba(255,255,255,.85) !important;
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(0,0,0,.08) !important;
+  background-color: var(--ed-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid var(--ed-rule) !important;
+  box-shadow: none !important;
 }
 .masthead::after { display: none !important; }
 
 .masthead__inner-wrap {
-  max-width: var(--content-width) !important;
-  margin: 0 auto;
-  padding: .5rem 2rem !important;
-  font-family: var(--font-stack) !important;
+  max-width: 800px !important;
+  margin: 0 auto !important;
+  padding: 0.85rem 1.5rem !important;
+  font-family: var(--ed-sans) !important;
 }
 
 .greedy-nav {
   background: transparent !important;
 }
 .greedy-nav a {
-  color: var(--text-primary) !important;
-  font-size: .92rem;
-  font-weight: 500;
-  letter-spacing: -.005em;
-  padding: .4rem 0 !important;
-  margin: 0 .9rem !important;
-  transition: color .2s;
+  font-family: var(--ed-sans) !important;
+  color: var(--ed-ink-2) !important;
+  font-size: 0.92rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  padding: 0.35rem 0 !important;
+  margin: 0 0.85rem !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
 }
 .greedy-nav a:hover {
-  color: var(--link-color) !important;
+  color: var(--ed-accent) !important;
+  text-decoration: underline !important;
+  text-decoration-color: var(--ed-accent) !important;
+  text-underline-offset: 4px !important;
 }
 .greedy-nav .visible-links a::before { display: none !important; }
 .greedy-nav .visible-links li:first-child a {
-  font-weight: 700 !important;
-  font-size: .95rem;
-  color: var(--text-primary) !important;
+  font-family: var(--ed-serif) !important;
+  font-size: 1.15rem !important;
+  font-weight: 500 !important;
+  color: var(--ed-ink) !important;
+  letter-spacing: -0.01em !important;
   margin-left: 0 !important;
+}
+.greedy-nav .visible-links li:first-child a:hover {
+  color: var(--ed-accent) !important;
+  text-decoration: none !important;
+}
+.greedy-nav .visible-links li:last-child a {
+  margin-right: 0 !important;
 }
 .masthead__menu-item { background: transparent !important; }
 
-/* ── Sidebar / Author profile ── */
-.sidebar {
-  font-family: var(--font-stack) !important;
-}
-.sidebar .author__name {
-  font-family: var(--font-stack) !important;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-.sidebar .author__bio {
-  color: var(--text-secondary);
-  font-size: .88rem;
-  line-height: 1.4;
-}
-.author__avatar img {
-  border: 2px solid #fff !important;
-  box-shadow: 0 2px 12px rgba(0,0,0,.08);
-}
-.author__urls a {
-  color: var(--text-primary) !important;
-  font-size: .88rem !important;
-  font-weight: 500;
-  transition: color .2s;
-}
-.author__urls a:hover {
-  color: var(--link-color) !important;
-}
-
-/* ── Main content — edge-to-edge ── */
-#main {
+/* ── Splash resets ── */
+article.splash,
+article.splash .page__inner-wrap,
+.splash .page__content {
+  float: none !important;
+  width: 100% !important;
   max-width: none !important;
-  margin-top: 0 !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-/* ── Page content — typography ── */
+/* ── Inner pages (Publications, Talks, CV, Course) ── */
+.inner-page {
+  max-width: 800px !important;
+  margin: 0 auto !important;
+  padding: 2.6rem 1.5rem 3rem !important;
+  background: var(--ed-bg) !important;
+  min-height: 0 !important;
+}
+.inner-page-title,
 .page__title {
-  font-family: var(--font-stack) !important;
-  font-size: clamp(2rem, 4vw, 3rem) !important;
-  font-weight: 700;
-  letter-spacing: -.03em;
-  color: var(--text-primary);
-  line-height: 1.1;
+  font-family: var(--ed-serif) !important;
+  font-size: 2rem !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--ed-ink) !important;
+  line-height: 1.18 !important;
+  margin: 0 0 0.45rem !important;
 }
-.page__content {
-  font-family: var(--font-stack) !important;
-  color: var(--text-primary);
+.inner-page-sub {
+  font-family: var(--ed-sans) !important;
+  font-size: 0.92rem !important;
+  color: var(--ed-muted) !important;
+  margin: 0 0 0.55rem !important;
 }
+.inner-page-sub:last-of-type {
+  margin-bottom: 1.65rem !important;
+}
+
+.inner-page h2,
+.page .page__content h2,
 .single .page__content h2,
-.archive .page__content h2,
-.inner-page h2 {
-  font-family: var(--font-stack) !important;
-  font-size: clamp(1.3rem, 2.2vw, 1.65rem) !important;
-  font-weight: 700;
-  letter-spacing: -.015em;
-  color: var(--text-primary);
-  border-bottom: 1px solid var(--border-color) !important;
-  padding-bottom: .5em !important;
-  margin-top: 2.5em !important;
+.archive .page__content h2 {
+  font-family: var(--ed-serif) !important;
+  font-size: 1.38rem !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--ed-ink) !important;
+  border-bottom: 1px solid var(--ed-rule) !important;
+  padding-bottom: 0.4rem !important;
+  margin-top: 2.1rem !important;
+  margin-bottom: 0.9rem !important;
 }
 .page__content h3 {
-  font-family: var(--font-stack) !important;
-  font-size: 1.15rem !important;
-  font-weight: 600;
-  color: var(--text-primary);
+  font-family: var(--ed-serif) !important;
+  font-size: 1.12rem !important;
+  font-weight: 500 !important;
+  color: var(--ed-ink) !important;
 }
-/* Only apply dark text to non-splash pages (inner pages) */
-.single .page__content p, .single .page__content li,
-.archive .page__content p, .archive .page__content li {
-  font-size: 1rem !important;
-  line-height: 1.65;
-  color: #424245;
+
+.page .page__content p,
+.page .page__content li,
+.single .page__content p,
+.single .page__content li,
+.archive .page__content p,
+.archive .page__content li,
+.inner-page p,
+.inner-page li {
+  font-family: var(--ed-sans) !important;
+  font-size: 0.95rem !important;
+  line-height: 1.6 !important;
+  color: var(--ed-ink-2) !important;
 }
-/* Links: only force blue on non-splash pages */
-.single .page__content a, .archive .page__content a {
-  color: var(--link-color) !important;
-  text-decoration: none !important;
-  font-weight: 500;
-  transition: color .2s;
-}
-.single .page__content a:hover, .archive .page__content a:hover {
-  color: var(--link-hover) !important;
-  text-decoration: underline !important;
-}
-/* Inner-page links (publications, talks, CV use splash layout but need blue links) */
-.inner-page p, .inner-page li {
-  color: #424245;
-  line-height: 1.55;
-}
+
+.page .page__content a,
+.single .page__content a,
+.archive .page__content a,
 .inner-page a {
-  color: var(--link-color) !important;
-  text-decoration: none !important;
-  font-weight: 500;
+  color: var(--ed-accent) !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(0, 51, 102, 0.28) !important;
+  text-underline-offset: 3px !important;
+  text-decoration-thickness: 1px !important;
+  font-weight: inherit !important;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
+.page .page__content a:hover,
+.single .page__content a:hover,
+.archive .page__content a:hover,
 .inner-page a:hover {
-  color: var(--link-hover) !important;
+  color: var(--ed-accent-hover) !important;
+  text-decoration-color: var(--ed-accent-hover) !important;
+}
+
+/* ── Single pages (DSAA 4011 without sidebar vs Publication details with sidebar) ── */
+#main:not(:has(.sidebar)) .page {
+  float: none !important;
+  width: 100% !important;
+  max-width: 800px !important;
+  margin: 0 auto !important;
+  padding: 2.6rem 1.5rem 3rem !important;
+}
+
+#main:has(.sidebar) {
+  max-width: 1000px !important;
+  margin: 0 auto !important;
+  padding: 2.5rem 1.5rem 3rem !important;
+}
+
+/* ── Sidebar / Author profile (Publication & Talk detail pages) ── */
+.sidebar {
+  font-family: var(--ed-sans) !important;
+}
+.sidebar .author__name {
+  font-family: var(--ed-serif) !important;
+  font-size: 1.2rem !important;
+  font-weight: 500 !important;
+  color: var(--ed-ink) !important;
+}
+.sidebar .author__bio {
+  color: var(--ed-muted) !important;
+  font-size: 0.88rem !important;
+  line-height: 1.45 !important;
+}
+.author__avatar img {
+  border: 1px solid var(--ed-rule) !important;
+  box-shadow: none !important;
+  border-radius: 3px !important;
+}
+.author__urls a {
+  color: var(--ed-ink-2) !important;
+  font-size: 0.88rem !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+}
+.author__urls a:hover {
+  color: var(--ed-accent) !important;
   text-decoration: underline !important;
 }
-/* Preserve button text color */
-.page__content a.btn-fill,
-.page__content a.btn-fill:hover {
-  color: #fff !important;
-  text-decoration: none !important;
-}
-.page__content a.btn-out,
-.page__content a.btn-out:hover {
-  text-decoration: none !important;
-}
 
-/* ── Archive layout ── */
-.archive {
-  font-family: var(--font-stack) !important;
-}
-.archive a { text-decoration: none !important; }
-.archive a:hover { text-decoration: underline !important; }
-
-/* ── Footer — minimal ── */
+/* ── Footer — clean warm paper ── */
 .page__footer {
-  background: #0d0d0d !important;
-  border-top: none !important;
+  position: static !important;
+  background-color: var(--ed-bg) !important;
+  border-top: 1px solid var(--ed-rule) !important;
   margin-top: 0 !important;
-  color: rgba(255,255,255,.4) !important;
+  color: var(--ed-muted) !important;
 }
 .page__footer footer {
-  max-width: var(--content-width) !important;
-  padding: 2rem 2rem 1.5rem !important;
+  max-width: 800px !important;
+  margin: 0 auto !important;
+  padding: 1.35rem 1.5rem 1.85rem !important;
 }
 .page__footer a {
-  color: rgba(255,255,255,.4) !important;
-  font-weight: 500;
+  color: var(--ed-muted) !important;
+  font-weight: 400 !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(110, 106, 99, 0.35) !important;
+  text-underline-offset: 3px !important;
 }
 .page__footer a:hover {
-  color: rgba(255,255,255,.7) !important;
+  color: var(--ed-accent) !important;
+  text-decoration-color: var(--ed-accent) !important;
 }
-.page__footer-follow ul { gap: .5rem; }
-.page__footer-follow li {
-  font-family: var(--font-stack) !important;
-  font-size: .82rem !important;
-  text-transform: none !important;
-}
+.page__footer-follow ul { gap: 0.5rem; }
+.page__footer-follow li,
 .page__footer-copyright {
-  font-family: var(--font-stack) !important;
-  font-size: .78rem !important;
-  color: rgba(255,255,255,.3);
+  font-family: var(--ed-sans) !important;
+  font-size: 0.84rem !important;
+  text-transform: none !important;
+  color: var(--ed-muted) !important;
 }
 
-/* ── Horizontal rule ── */
 hr {
-  border-top: 1px solid var(--border-color) !important;
+  border: none !important;
+  border-top: 1px solid var(--ed-rule) !important;
   margin: 1.5rem 0 !important;
 }
 
-/* ── Inner page container (publications, talks, CV) ── */
-.inner-page {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 5vw, 4rem);
-}
-.inner-page-title {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 700;
-  letter-spacing: -.03em;
-  color: var(--text-primary);
-  margin-bottom: .3rem;
-}
-.inner-page-sub {
-  font-size: .9rem;
-  color: var(--text-secondary);
-  margin-bottom: clamp(1rem, 2vw, 1.5rem);
-}
-.inner-page-sub a {
-  color: #7c3aed;
-  font-weight: 600;
-  text-decoration: none;
-}
-.inner-page-sub a:hover {
-  text-decoration: underline;
-}
-
-/* ── Inner page background for splash layouts ── */
-.splash .inner-page {
-  background: var(--bg-secondary);
-  min-height: calc(100vh - 120px);
-}
-
-/* ── Links in archive pages ── */
-.page__content .pub-title a,
-.page__content .pub-link,
-.page__content .talk-link {
-  text-decoration: none !important;
-}
-
-/* ── Wordwrap notice ── */
 .wordwrap {
-  font-size: .92rem;
-  color: var(--text-secondary);
+  font-size: 0.9rem;
+  color: var(--ed-muted);
   margin-bottom: 1.5rem;
 }
-.wordwrap a {
-  color: var(--link-color) !important;
-  font-weight: 600;
+
+@media (max-width: 680px) {
+  .masthead__inner-wrap,
+  .inner-page,
+  #main:not(:has(.sidebar)) .page,
+  #main:has(.sidebar),
+  .page__footer footer {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+  .inner-page,
+  #main:not(:has(.sidebar)) .page,
+  #main:has(.sidebar) {
+    padding-top: 1.85rem !important;
+    padding-bottom: 2.25rem !important;
+  }
+  .inner-page-title,
+  .page__title {
+    font-size: 1.85rem !important;
+  }
 }
 </style>
 

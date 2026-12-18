@@ -10,88 +10,76 @@ redirect_from:
 {% include base_path %}
 
 <style>
-  .cv-section { margin-bottom: 1.5rem; }
+  .cv-section { margin-bottom: 1.85rem; }
   .cv-section h2 {
-    font-size: .82rem !important;
-    font-weight: 700 !important;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: #8b5cf6 !important;
-    border-bottom: 2px solid rgba(139,92,246,.2) !important;
-    padding-bottom: .3em !important;
-    margin-top: 0 !important;
-    margin-bottom: .5rem !important;
+    margin-top: 1.75rem !important;
+    margin-bottom: 0.7rem !important;
+  }
+  .cv-section:first-of-type h2 {
+    margin-top: 0.75rem !important;
   }
   .cv-entry {
-    padding: .4rem .6rem;
-    margin-bottom: .35rem;
-    border-radius: 8px;
-    border: 1px solid rgba(0,0,0,.05);
-    background: #fff;
-    transition: border-color .15s;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(228, 223, 215, 0.65);
   }
-  .cv-entry:hover { border-color: rgba(0,0,0,.1); }
+  .cv-entry:last-child { border-bottom: none; }
   .cv-entry-main {
-    font-size: .88rem;
-    font-weight: 600;
-    color: #1d1d1f;
-    line-height: 1.35;
-    margin: 0;
+    font-size: 0.94rem !important;
+    font-weight: 500;
+    color: var(--ed-ink) !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
   }
   .cv-entry-date {
-    font-size: .78rem;
-    font-weight: 600;
-    color: #52525b;
-    font-family: "SF Mono", "Fira Code", monospace;
+    font-family: var(--ed-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.86rem;
+    font-weight: 400;
+    color: var(--ed-muted);
   }
   .cv-entry-detail {
-    font-size: .82rem;
-    color: #52525b;
-    line-height: 1.4;
-    margin: .1rem 0 0;
+    font-size: 0.89rem !important;
+    color: var(--ed-muted) !important;
+    line-height: 1.48 !important;
+    margin: 0.15rem 0 0 !important;
   }
-  .cv-entry-detail a {
-    color: #7c3aed !important;
-    text-decoration: none !important;
-    font-weight: 500;
-  }
-  .cv-entry-detail a:hover { text-decoration: underline !important; }
   .cv-tags {
-    display: flex; flex-wrap: wrap; gap: .3rem;
-    margin-top: .2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.25rem;
   }
   .cv-tag {
     display: inline-flex;
-    padding: .2rem .55rem;
-    border-radius: 980px;
-    background: rgba(139,92,246,.08);
-    border: 1px solid rgba(139,92,246,.12);
-    font-size: .76rem;
-    font-weight: 500;
-    color: #6d28d9;
+    padding: 0.18rem 0.6rem;
+    border-radius: 3px;
+    background: var(--ed-surface);
+    border: 1px solid var(--ed-rule);
+    font-size: 0.84rem;
+    font-weight: 400;
+    color: var(--ed-ink-2);
   }
   .cv-list {
-    list-style: none; padding: 0; margin: .15rem 0 0;
+    list-style: none;
+    padding: 0;
+    margin: 0;
   }
   .cv-list li {
-    padding: .35rem .6rem;
-    margin-bottom: .3rem;
-    border-radius: 8px;
-    border: 1px solid rgba(0,0,0,.05);
-    background: #fff;
-    font-size: .84rem;
-    line-height: 1.4;
-    color: #52525b;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(228, 223, 215, 0.65);
+    font-size: 0.91rem !important;
+    line-height: 1.5 !important;
+    color: var(--ed-ink-2) !important;
   }
-  .cv-list li:hover { border-color: rgba(0,0,0,.1); }
+  .cv-list li:last-child { border-bottom: none; }
   .cv-list li strong {
-    color: #1d1d1f;
+    color: var(--ed-ink);
     font-weight: 600;
   }
 </style>
 
-<div class="inner-page" style="padding-top:clamp(1.5rem,3vw,2.5rem);">
-<h1 class="inner-page-title" style="margin-bottom:.8rem;">CV</h1>
+<div class="inner-page">
+<h1 class="inner-page-title" style="margin-bottom:1.1rem;">CV</h1>
 
 <div class="cv-section">
 <h2>Education</h2>
