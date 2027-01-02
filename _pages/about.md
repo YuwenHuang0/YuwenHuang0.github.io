@@ -374,7 +374,7 @@ redirect_from:
     <ul class="ed-dated-list">
       <li class="ed-dated-row">
         <span class="ed-row-date">Jan 2027</span>
-        <span class="ed-row-body"><a href="/publication/perfect-quantum-encrypted-cloning">Perfect quantum encrypted cloning</a> submitted to <em>IEEE ISIT 2027</em> (<a href="https://github.com/YuwenHuang0/perfect-quantum-encrypted-cloning/blob/main/paper/hui_huang_isit2027_extended.pdf">extended PDF</a>, <a href="https://github.com/YuwenHuang0/perfect-quantum-encrypted-cloning">code, data &amp; Lean 4</a>).</span>
+        <span class="ed-row-body"><a href="/publication/perfect-quantum-encrypted-cloning">Perfect quantum encrypted cloning</a> submitted to <em>IEEE ISIT 2027</em> (<a href="https://arxiv.org/abs/2612.49666">arXiv</a>, <a href="https://github.com/YuwenHuang0/perfect-quantum-encrypted-cloning">code, data &amp; Lean 4</a>).</span>
       </li>
       <li class="ed-dated-row">
         <span class="ed-row-date">Dec 2026</span>
@@ -413,7 +413,7 @@ redirect_from:
         <div class="ed-pub-title">Perfect Quantum Encrypted Cloning: Share Dimension and Clifford Realizations</div>
         <div class="ed-pub-meta">
           Y. Hui, <span class="ed-me">Y. Huang</span> · <em>IEEE ISIT 2027</em> (submitted, 2027)
-          <span class="ed-pub-links"><a href="https://github.com/YuwenHuang0/perfect-quantum-encrypted-cloning/blob/main/paper/hui_huang_isit2027_extended.pdf">[Extended PDF]</a><a href="https://github.com/YuwenHuang0/perfect-quantum-encrypted-cloning">[Code, Data &amp; Lean 4]</a></span>
+          <span class="ed-pub-links"><a href="https://arxiv.org/abs/2612.49666">[arXiv]</a><a href="https://github.com/YuwenHuang0/perfect-quantum-encrypted-cloning">[Code, Data &amp; Lean 4]</a></span>
         </div>
       </li>
       <li class="ed-pub-item">

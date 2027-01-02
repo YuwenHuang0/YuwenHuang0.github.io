@@ -10,7 +10,7 @@ excerpt: "Proves no single-qubit-share protocol achieves exact recovery and zero
 date: '2027-01-02'
 status: Submitted
 venue: "IEEE International Symposium on Information Theory (ISIT 2027)"
-paperurl: https://github.com/YuwenHuang0/perfect-quantum-encrypted-cloning/blob/main/paper/hui_huang_isit2027_extended.pdf
+paperurl: https://arxiv.org/abs/2612.49666
 codeurl: https://github.com/YuwenHuang0/perfect-quantum-encrypted-cloning
 topic: quantum-info
 sole_corresponding: true
